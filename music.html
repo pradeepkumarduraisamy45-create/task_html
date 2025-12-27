@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Music Player UI</title>
+<style>
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .player {
+        width: 300px;
+        background: #111;
+        color: #fff;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .album {
+        width: 200px;
+        height: 200px;
+        margin: auto;
+        border-radius: 50%;
+        background: url("https://i.imgur.com/8Km9tLL.jpg") center/cover;
+        animation: spin 6s linear infinite;
+        animation-play-state: paused;
+    }
+
+    .player:hover .album {
+        animation-play-state: running;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    .song {
+        text-align: center;
+        margin: 15px 0;
+    }
+
+    .song h3 {
+        margin: 5px 0;
+        font-size: 18px;
+    }
+
+    .song p {
+        font-size: 14px;
+        color: #aaa;
+    }
+
+    .progress {
+        width: 100%;
+        height: 6px;
+        background: #333;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 15px 0;
+    }
+
+    .progress::after {
+        content: "";
+        display: block;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, #ff4b2b, #ff416c);
+        animation: progressMove 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes progressMove {
+        from { width: 20%; }
+        to { width: 80%; }
+    }
+
+    .controls {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin-top: 15px;
+    }
+
+    .btn {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #222;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #ff416c;
+        transform: scale(1.1);
+    }
+
+    .play {
+        width: 60px;
+        height: 60px;
+        background: #ff416c;
+    }
+
+    .play:hover {
+        background: #ff4b2b;
+    }
+
+    .btn span {
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="player">
+    <div class="album"></div>
+
+    <div class="song">
+        <h3>Dreams</h3>
+        <p>Lo-Fi Beats</p>
+    </div>
+
+    <div class="progress"></div>
+
+    <div class="controls">
+        <div class="btn"><span>⏮</span></div>
+        <div class="btn play"><span>▶</span></div>
+        <div class="btn"><span>⏭</span></div>
+    </div>
+</div>
+
+</body>
+</html>
